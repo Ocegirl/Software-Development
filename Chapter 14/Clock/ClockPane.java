@@ -10,6 +10,9 @@ public class ClockPane extends Pane{
     private int hour;
     private int minute;
     private int second;
+    private boolean hourHandVisible = true;
+    private boolean minuteHandVisible = true;
+    private boolean secondHandVisible = true;
 
     public ClockPane(){
         setCurrentTime();
@@ -25,7 +28,7 @@ public class ClockPane extends Pane{
         return hour;
     }
 
-    public void setHout(int hour){
+    public void setHour(int hour){
         this.hour = hour;
         paintClock();
     }
@@ -45,6 +48,33 @@ public class ClockPane extends Pane{
 
     public void setSecond(int second){
         this.second = second;
+        paintClock();
+    }
+
+    public boolean isHourHandVisible(){
+        return hourHandVisible;
+    }
+
+    public void setHourHandVisible(boolean visible){
+        hourHandVisible = visible;
+        paintClock();
+    }
+
+    public boolean isMinuteHandVisible(){
+        return minuteHandVisible;
+    }
+
+    public void setMinuteHandVisible(boolean visible){
+        minuteHandVisible = visible;
+        paintClock();
+    }
+    
+    public boolean isSecondHandVisible(){
+        return secondHandVisible;
+    }
+
+    public void setSecondHandVisible(boolean visible){
+        secondHandVisible = visible;
         paintClock();
     }
 
@@ -88,7 +118,16 @@ public class ClockPane extends Pane{
         hLine.setStroke(Color.GREEN);
         
         getChildren().clear();
-        getChildren().addAll(circle, t1, t2, t3, t4, sLine, mLine, hLine);
+        getChildren().addAll(circle, t1, t2, t3, t4);
+        if(secondHandVisible){
+            getChildren().add(sLine);
+        }
+        if(minuteHandVisible){
+            getChildren().add(mLine);
+        }
+        if(hourHandVisible){
+            getChildren().add(hLine);
+        }
     }
 
     @Override 
