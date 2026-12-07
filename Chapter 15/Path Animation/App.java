@@ -1,3 +1,6 @@
+import javafx.animation.FadeTransition;
+import javafx.animation.PathTransition;
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.collections.ObservableList;
 import javafx.geometry.Pos;
@@ -7,60 +10,62 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+
+
 
 public class App extends Application{
+
+	Pane pane = new Pane();
+	PathTransition pt = new PathTransition();
+	Rectangle rectangle = new Rectangle(0, 0, 25, 50);
+	FadeTransition ft = new FadeTransition(Duration.millis(4000), rectangle);
+	Polygon polygon = new Polygon(200, 25, 50, 25, 25, 125, 125, 225, 225, 125);
     public static void main(String[] args) throws Exception {
         Application.launch(args);
     }
 
     @Override 
     public void start(Stage primaryStage){
-        StackPane pane = new StackPane();
 
-        Rectangle rectangle = new Rectangle(0, 0, 25, 50);
         rectangle.setFill(Color.ORANGE);
-        MyPolygon pentagon = new MyPolygon();
-        pane.getChildren().add(pentagon);
+		polygon.setFill(Color.WHITE);
+		polygon.setStroke(Color.BLACK);
+        pane.getChildren().add(polygon);
         pane.getChildren().add(rectangle);
+
+		
+		pt.setDuration(Duration.millis(4000));
+		pt.setPath(polygon);
+		pt.setNode(rectangle);
+		pt.setOrientation(PathTransition.OrientationType.ORTHOGONAL_TO_TANGENT);
+		pt.setCycleCount(Timeline.INDEFINITE);
+		pt.setAutoReverse(true);
+		pt.play();
+
+		
+		ft.setFromValue(1.0);
+		ft.setToValue(0.1);
+		ft.setCycleCount(Timeline.INDEFINITE);
+		ft.setAutoReverse(true);
+		ft.play();
+
+		polygon.setOnMousePressed(e -> pause());
+		polygon.setOnMouseReleased(e -> play());
+		
         
         Scene scene = new Scene(pane, 250, 250);
         primaryStage.setTitle("Path Animation");
         primaryStage.setScene(scene);
         primaryStage.show();
-    }
-}
-class MyPolygon extends Pane {
-	private void paint() {
-		// Create a polygon and place polygon to pane
-		Polygon polygon = new Polygon();
-		polygon.setFill(Color.WHITE);
-		polygon.setStroke(Color.BLACK);
-		ObservableList<Double> list = polygon.getPoints();
 		
-		double centerX = getWidth() / 2, centerY = getHeight() / 2;
-		double radius = Math.min(getWidth(), getHeight()) * 0.4;
-
-		// s represents the number of sides of the shape
-		// Make sure to update this number when necessary
-		int s = 5;
-		// Add points to the polygon list
-		for (int i = 0; i < s; i++) {
-			list.add(centerX + radius * Math.cos(2 * i * Math.PI / s)); 
-			list.add(centerY - radius * Math.sin(2 * i * Math.PI / s));
-		}   
-		getChildren().clear();
-		getChildren().add(polygon); 
+    }
+	private void pause(){
+		pt.pause();
+		ft.pause();
 	}
-	
-	@Override
-	public void setWidth(double width) {
-		super.setWidth(width);
-		paint();
-	}
-	
-	@Override
-	public void setHeight(double height) {
-		super.setHeight(height);
-		paint();
+	private void play(){
+		pt.play();
+		ft.play();
 	}
 }
